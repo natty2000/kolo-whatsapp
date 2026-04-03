@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: kolo-whatsapp-bot
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kolo-db
+          property: connectionString
+
+databases:
+  - name: kolo-db
+    databaseName: kolo
+    user: kolo_user
+    plan: free
